@@ -1,5 +1,23 @@
 import { create } from '../packages/cli/src';
 
+it('rewrites current-directory Markdown links using bare reurls keys', () => {
+  const html = create({
+    markdown: '[details](./details.md) [back](./README.md) [parent](../details.md)',
+    reurls: { 'details.md': 'details.html', 'README.md': 'index.html' },
+  });
+  expect(html).toContain('<a href="details.html">details</a>');
+  expect(html).toContain('<a href="index.html">back</a>');
+  expect(html).toContain('<a href="../details.md">parent</a>');
+});
+
+it('prefers an exact reurls key over the bare path', () => {
+  const html = create({
+    markdown: '[details](./details.md)',
+    reurls: { './details.md': 'custom.html', 'details.md': 'details.html' },
+  });
+  expect(html).toContain('<a href="custom.html">details</a>');
+});
+
 it('options test case', async () => {
   const html = create({
     markdown: 'Hello World! **Bold**\n# Title\n[doc](README.md)',

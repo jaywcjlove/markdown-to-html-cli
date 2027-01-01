@@ -32,8 +32,10 @@ export function create(options: MDToHTMLOptions = {}) {
     remarkPlugins: [remarkGemoji],
     rehypePlugins: [
       [rehypeUrls, (url: any) => {
-        if (reurls[url.href]) {
-          url.path = reurls[url.href];
+        const { href } = url;
+        const mapped = reurls[href] ?? (href.startsWith('./') ? reurls[href.slice(2)] : undefined);
+        if (typeof mapped === 'string' && mapped) {
+          url.path = mapped;
           return url.path;
         }
       }],
