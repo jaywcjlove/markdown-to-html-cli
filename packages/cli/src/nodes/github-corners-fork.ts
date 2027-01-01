@@ -19,7 +19,7 @@ export function githubCornersFork(opts: GithubCorners): Element {
       'aria-label': 'Fork me on Github',
       title: 'Fork me on GitHub',
       target: '__blank',
-      className: 'github-fork-ribbon',
+      className: ['github-fork-ribbon'],
       'data-ribbon': 'Fork me on GitHub',
       href,
     },

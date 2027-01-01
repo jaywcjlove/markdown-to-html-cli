@@ -28,7 +28,7 @@ export function githubCorners(opts: GithubCorners): Element[] {
           properties: {
             "xlink:href": href,
             target: "_blank",
-            rel: "nofollow sponsored",
+            rel: ["nofollow", "sponsored"],
             style: "fill: rgb(21, 21, 19); color: rgb(255, 255, 255);",
           },
           children: [

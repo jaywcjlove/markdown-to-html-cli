@@ -19,14 +19,14 @@ export function copyElement(str: string = ''): Element {
     properties: {
       onclick: 'copied(this)',
       'data-code': str,
-      className: 'copied',
+      className: ['copied'],
     },
     children: [
       {
         type: 'element',
         tagName: 'svg',
         properties: {
-          className: 'octicon-copy',
+          className: ['octicon-copy'],
           ariaHidden: 'true',
           viewBox: '0 0 16 16',
           fill: 'currentColor',
@@ -57,7 +57,7 @@ export function copyElement(str: string = ''): Element {
         type: 'element',
         tagName: 'svg',
         properties: {
-          className: 'octicon-check',
+          className: ['octicon-check'],
           ariaHidden: 'true',
           viewBox: '0 0 16 16',
           fill: 'currentColor',

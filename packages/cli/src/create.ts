@@ -70,7 +70,7 @@ export function create(options: MDToHTMLOptions = {}) {
       if (node.type == 'element' && /h(1|2|3|4|5|6)/.test(node.tagName) && node.children && Array.isArray(node.children) && node.children.length > 0) {
         const child = node.children[0];
         if (child && child.type === 'element' && child.properties) {
-          child.properties = { className: 'anchor', ...child.properties };
+          child.properties = { className: ['anchor'], ...child.properties };
           child.children = [octiconLink()];
         }
       }
